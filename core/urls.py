@@ -10,4 +10,5 @@ urlpatterns = [
     path('file/', file_view, name="file"),
     path('http/', http_view, name="http"),
     path('receive-user/', receive_user, name="receive_user"),
+    path('create-user/' , create_user , name="create_user")
     ]

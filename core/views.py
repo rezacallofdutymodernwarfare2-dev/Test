@@ -7,6 +7,7 @@ from django.http import HttpResponse,FileResponse,JsonResponse
 import json
 from io import BytesIO
 from django.views.decorators.csrf import csrf_exempt
+from core.models import *
 
 # Create your views here.
 
@@ -207,3 +208,40 @@ def receive_user(request):
         'status': 'error',
         'message': 'Only POST method is allowed!'
     }, status=405)
+
+@csrf_exempt
+def create_user(request):
+
+    if request.method != 'POST':
+        return JsonResponse({
+            'message': 'Only POST method allowed'
+        }, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        user = User.objects.create(
+            username=data['username'],
+            email=data['email'],
+            age=int(data['age']),
+            city=data['city']
+        )
+
+        return JsonResponse({
+            'message': 'User created successfully',
+            'user_id': user.id,
+            'username': user.username,
+            'email': user.email,
+            'age': user.age,
+            'city': user.city
+        }, status=201)
+
+    except (KeyError, ValueError, TypeError):
+        return JsonResponse({
+            'message': 'Invalid or missing data'
+        }, status=400)
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            'message': 'Invalid JSON'
+        }, status=400)
