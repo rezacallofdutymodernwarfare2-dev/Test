@@ -16,9 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
+from products.views import *
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('' , include('core.urls')),
     path('api/' , include('core.urls')),
+    path('products/create/', create_product),
+    path('products/', get_products),
 ]
